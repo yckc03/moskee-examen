@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>İslam Dersleri Sınavı</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --green: #1a6b3c;
+  --green-light: #e8f5ee;
+  --green-mid: #2d8a52;
+  --gold: #c9a84c;
+  --gold-light: #fdf6e3;
+  --dark: #1a1a2e;
+  --text: #2c2c2c;
+  --text-muted: #6b7280;
+  --border: #e0e0e0;
+  --white: #ffffff;
+  --bg: #f7f8fa;
+  --radius: 12px;
+  --shadow: 0 2px 16px rgba(0,0,0,0.08);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Cairo', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  direction: ltr;
+}
+.screen { display: none; }
+.screen.active { display: flex; flex-direction: column; min-height: 100vh; }
+
+/* HEADER */
+.header {
+  background: var(--green);
+  color: white;
+  padding: 1rem 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+.header-icon { font-size: 28px; }
+.header h1 { font-size: 20px; font-weight: 600; }
+.header p { font-size: 13px; opacity: 0.8; }
+
+/* CARDS */
+.container { max-width: 680px; margin: 0 auto; padding: 1.5rem; flex: 1; }
+.card {
+  background: var(--white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1.75rem;
+  margin-bottom: 1.25rem;
+}
+
+/* WELCOME */
+.welcome-title {
+  font-family: 'Amiri', serif;
+  font-size: 28px;
+  color: var(--green);
+  text-align: center;
+  margin-bottom: .5rem;
+}
+.welcome-sub { text-align: center; color: var(--text-muted); margin-bottom: 1.5rem; font-size: 15px; }
+.units { display: flex; gap: .75rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+.unit-badge {
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 500;
+}
+.badge-itikad { background: #e8edf8; color: #2a4a8a; }
+.badge-ibadet { background: var(--green-light); color: var(--green); }
+.badge-siyer { background: var(--gold-light); color: #8a6a10; }
+.input-group { margin-bottom: 1rem; }
+.input-group label { display: block; font-size: 14px; font-weight: 500; margin-bottom: .4rem; color: var(--text); }
+.input-group input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  font-size: 15px;
+  font-family: 'Cairo', sans-serif;
+  outline: none;
+  transition: border-color .2s;
+}
+.input-group input:focus { border-color: var(--green); }
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  padding: 13px 24px;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  font-family: 'Cairo', sans-serif;
+  cursor: pointer;
+  border: none;
+  transition: all .2s;
+  width: 100%;
+}
+.btn-primary { background: var(--green); color: white; }
+.btn-primary:hover { background: var(--green-mid); }
+.btn-secondary { background: var(--white); color: var(--green); border: 1.5px solid var(--green); }
+.btn-secondary:hover { background: var(--green-light); }
+.btn-gold { background: var(--gold); color: white; }
+.btn-gold:hover { opacity: .9; }
+.btn-danger { background: #dc2626; color: white; }
+.btn-sm { width: auto; padding: 8px 16px; font-size: 13px; }
+
+/* PROGRESS */
+.progress-wrap { margin-bottom: 1.25rem; }
+.progress-info { display: flex; justify-content: space-between; font-size: 13px; color: var(--text-muted); margin-bottom: .4rem; }
+.progress-bar { height: 5px; background: var(--border); border-radius: 3px; }
+.progress-fill { height: 5px; background: var(--green); border-radius: 3px; transition: width .4s; }
+
+/* QUESTION */
+.q-unit { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .5px; margin-bottom: .5rem; }
+.q-text { font-size: 17px; font-weight: 500; color: var(--text); line-height: 1.6; margin-bottom: 1.25rem; }
+.q-type-badge {
+  display: inline-block;
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  margin-bottom: .75rem;
+  font-weight: 600;
+}
+.type-mc { background: #e8edf8; color: #2a4a8a; }
+.type-open { background: var(--gold-light); color: #8a6a10; }
+
+/* OPTIONS */
+.option {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 13px 16px;
+  margin-bottom: 8px;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  background: var(--white);
+  color: var(--text);
+  font-size: 15px;
+  font-family: 'Cairo', sans-serif;
+  cursor: pointer;
+  transition: all .2s;
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+}
+.option:hover { border-color: var(--green); background: var(--green-light); }
+.option.selected { border-color: var(--green); background: var(--green-light); }
+.option-letter {
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  background: var(--border);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px; font-weight: 600;
+  flex-shrink: 0;
+  transition: all .2s;
+}
+.option.selected .option-letter { background: var(--green); color: white; }
+
+/* OPEN ANSWER */
+.open-textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  font-size: 15px;
+  font-family: 'Cairo', sans-serif;
+  resize: vertical;
+  min-height: 100px;
+  outline: none;
+  transition: border-color .2s;
+}
+.open-textarea:focus { border-color: var(--green); }
+
+/* NAV */
+.nav-row { display: flex; gap: .75rem; margin-top: 1rem; }
+.nav-row .btn { flex: 1; }
+
+/* LOADING */
+.loading-wrap { text-align: center; padding: 2rem; }
+.spinner {
+  width: 36px; height: 36px;
+  border: 3px solid var(--border);
+  border-top-color: var(--green);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin: 0 auto 1rem;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.ai-checking { font-size: 14px; color: var(--text-muted); }
+
+/* WAITING */
+.waiting-card { text-align: center; padding: 3rem 2rem; }
+.waiting-icon { font-size: 56px; margin-bottom: 1rem; }
+.waiting-title { font-size: 22px; font-weight: 600; color: var(--green); margin-bottom: .5rem; }
+.waiting-sub { color: var(--text-muted); font-size: 15px; }
+
+/* TEACHER */
+.teacher-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.25rem;
+  flex-wrap: wrap;
+  gap: .75rem;
+}
+.stat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: .75rem; margin-bottom: 1.25rem; }
+.stat-card { background: var(--white); border-radius: var(--radius); padding: 1rem; box-shadow: var(--shadow); text-align: center; }
+.stat-num { font-size: 26px; font-weight: 700; color: var(--green); }
+.stat-label { font-size: 12px; color: var(--text-muted); margin-top: .25rem; }
+
+/* STUDENT LIST */
+.student-row {
+  background: var(--white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1rem 1.25rem;
+  margin-bottom: .75rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .5rem;
+}
+.student-name { font-weight: 600; font-size: 15px; }
+.student-meta { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+.score-badge {
+  padding: 5px 14px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 700;
+}
+.score-high { background: var(--green-light); color: var(--green); }
+.score-mid { background: #fef3c7; color: #92400e; }
+.score-low { background: #fee2e2; color: #991b1b; }
+
+/* DETAIL */
+.answer-row {
+  padding: 1rem;
+  border-radius: 8px;
+  margin-bottom: .75rem;
+  border: 1px solid var(--border);
+}
+.answer-correct { border-color: #86efac; background: #f0fdf4; }
+.answer-wrong { border-color: #fca5a5; background: #fef2f2; }
+.answer-partial { border-color: #fcd34d; background: #fffbeb; }
+.answer-q { font-size: 14px; font-weight: 500; margin-bottom: .4rem; }
+.answer-given { font-size: 13px; color: var(--text-muted); }
+.answer-correct-val { font-size: 13px; color: var(--green); font-weight: 500; }
+.ai-feedback { font-size: 12px; color: #6b7280; margin-top: .3rem; font-style: italic; }
+
+.empty-state { text-align: center; padding: 3rem 1rem; color: var(--text-muted); }
+.empty-state p { font-size: 40px; margin-bottom: .75rem; }
+
+/* PIN */
+.pin-input {
+  letter-spacing: 8px;
+  font-size: 22px;
+  text-align: center;
+  font-weight: 700;
+}
+.divider { height: 1px; background: var(--border); margin: 1.25rem 0; }
+.tab-row { display: flex; gap: .5rem; margin-bottom: 1.25rem; }
+.tab {
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  border: 1.5px solid var(--border);
+  background: transparent;
+  font-family: 'Cairo', sans-serif;
+  transition: all .2s;
+}
+.tab.active { background: var(--green); color: white; border-color: var(--green); }
+.info-box { background: var(--green-light); border-radius: 8px; padding: 1rem; font-size: 13px; color: var(--green); margin-bottom: 1rem; line-height: 1.6; }
+.gold-box { background: var(--gold-light); border-radius: 8px; padding: 1rem; font-size: 13px; color: #8a6a10; margin-bottom: 1rem; line-height: 1.6; }
+</style>
+</head>
+<body>
+
+<!-- SCREEN 1: WELCOME / LOGIN -->
+<div class="screen active" id="screen-welcome">
+  <div class="header">
+    <div class="header-icon">🕌</div>
+    <div>
+      <h1>İslam Dersleri Sınavı</h1>
+      <p>IGMG Ders Kitabı — Kapsamlı Sınav</p>
+    </div>
+  </div>
+  <div class="container">
+    <div class="card">
+      <div class="welcome-title">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+      <p class="welcome-sub">Sınava başlamak için adınızı giriniz.</p>
+      <div class="units">
+        <span class="unit-badge badge-itikad">İtikad Ünitesi</span>
+        <span class="unit-badge badge-ibadet">İbadet Ünitesi</span>
+        <span class="unit-badge badge-siyer">Siyer Ünitesi</span>
+      </div>
+      <div class="info-box">
+        📋 Bu sınav <strong>45 soru</strong> içermektedir.<br>
+        ✏️ Çoktan seçmeli ve açık uçlu sorular bulunmaktadır.<br>
+        🤖 Açık uçlu cevaplar yapay zeka tarafından değerlendirilecektir.
+      </div>
+      <div class="input-group">
+        <label>Adınız ve Soyadınız</label>
+        <input type="text" id="student-name" placeholder="Örn: Ahmed Yılmaz" autocomplete="off" />
+      </div>
+      <div class="input-group">
+        <label>Sınıfınız</label>
+        <input type="text" id="student-class" placeholder="Örn: 5. Sınıf" autocomplete="off" />
+      </div>
+      <button class="btn btn-primary" onclick="startExam()">Sınava Başla →</button>
+    </div>
+    <div class="card">
+      <p style="font-size:14px;font-weight:600;margin-bottom:.75rem;">🔐 Öğretmen Girişi</p>
+      <div class="input-group">
+        <label>Öğretmen Şifresi</label>
+        <input type="password" id="teacher-pin" class="pin-input" placeholder="••••" maxlength="6" />
+      </div>
+      <button class="btn btn-secondary" onclick="teacherLogin()">Sonuçları Gör</button>
+    </div>
+  </div>
+</div>
+
+<!-- SCREEN 2: EXAM -->
+<div class="screen" id="screen-exam">
+  <div class="header">
+    <div class="header-icon">✏️</div>
+    <div>
+      <h1 id="exam-header-name">Sınav</h1>
+      <p id="exam-header-sub">İslam Dersleri</p>
+    </div>
+  </div>
+  <div class="container">
+    <div class="progress-wrap">
+      <div class="progress-info">
+        <span id="q-counter">Soru 1 / 45</span>
+        <span id="q-unit-label"></span>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" id="progress-fill" style="width:0%"></div></div>
+    </div>
+    <div class="card" id="question-card">
+      <div id="q-unit-badge" class="q-unit"></div>
+      <div id="q-type-badge" class="q-type-badge type-mc">Çoktan Seçmeli</div>
+      <div class="q-text" id="q-text"></div>
+      <div id="options-wrap"></div>
+    </div>
+    <div class="nav-row">
+      <button class="btn btn-secondary" id="btn-prev" onclick="prevQuestion()" style="display:none">← Geri</button>
+      <button class="btn btn-primary" id="btn-next" onclick="nextQuestion()">İleri →</button>
+    </div>
+  </div>
+</div>
+
+<!-- SCREEN 3: WAITING (after submit) -->
+<div class="screen" id="screen-waiting">
+  <div class="header">
+    <div class="header-icon">🕌</div>
+    <div><h1>İslam Dersleri Sınavı</h1></div>
+  </div>
+  <div class="container">
+    <div class="card waiting-card">
+      <div class="waiting-icon">✅</div>
+      <div class="waiting-title">Sınavınız Tamamlandı!</div>
+      <p class="waiting-sub">Cevaplarınız kaydedildi ve değerlendirme yapılıyor.<br><br>Sonuçlarınız öğretmeniniz tarafından görüntülenecektir.<br>Teşekkür ederiz.</p>
+      <br>
+      <div style="font-family:'Amiri',serif;font-size:22px;color:var(--green);text-align:center;">جَزَاكَ اللَّهُ خَيْرًا</div>
+    </div>
+  </div>
+</div>
+
+<!-- SCREEN 4: TEACHER DASHBOARD -->
+<div class="screen" id="screen-teacher">
+  <div class="header">
+    <div class="header-icon">📊</div>
+    <div>
+      <h1>Öğretmen Paneli</h1>
+      <p>Sınav Sonuçları</p>
+    </div>
+  </div>
+  <div class="container">
+    <div class="stat-grid">
+      <div class="stat-card">
+        <div class="stat-num" id="stat-total">0</div>
+        <div class="stat-label">Toplam Öğrenci</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" id="stat-avg">—</div>
+        <div class="stat-label">Ortalama Puan</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" id="stat-pass">0</div>
+        <div class="stat-label">Geçen (≥60%)</div>
+      </div>
+    </div>
+    <div class="tab-row">
+      <button class="tab active" onclick="showTab('results')">Sonuçlar</button>
+      <button class="tab" onclick="showTab('detail')">Detay Görüntüle</button>
+    </div>
+    <div id="tab-results">
+      <div id="student-list"></div>
+    </div>
+    <div id="tab-detail" style="display:none">
+      <div class="gold-box">Aşağıdan bir öğrenci seçin veya yukarıdaki listeden ismine tıklayın.</div>
+      <div id="detail-wrap"></div>
+    </div>
+    <div class="divider"></div>
+    <button class="btn btn-danger btn-sm" onclick="clearResults()" style="width:auto">🗑️ Tüm Sonuçları Sil</button>
+    &nbsp;
+    <button class="btn btn-secondary btn-sm" onclick="showScreen('screen-welcome')" style="width:auto">← Çıkış</button>
+  </div>
+</div>
+
+<script>
+const TEACHER_PIN = "imam2024";
+const API_KEY_HINT = ""; // handled by proxy
+
+// ============================================================
+// QUESTIONS DATABASE — 45 sorular
+// ============================================================
+const ALL_QUESTIONS = [
+  // === İTİKAD ÜNİTESİ ===
+  {
+    id:1, unit:"İtikad", unitClass:"badge-itikad",
+    type:"mc", text:"'Din' kelimesinin anlamı nedir?",
+    options:["Yalnızca namaz kılmak","Allah'a itaat, kanun ve yol","Sadece oruç tutmak","Camide ibadet etmek"],
+    correct:1
+  },
+  {
+    id:2, unit:"İtikad", unitClass:"badge-itikad",
+    type:"mc", text:"İslam Dini'nin temel özellikleri arasında hangisi yer almaz?",
+    options:["Evrensel olması","Yalnızca Arap milletine ait olması","Kolaylık ve hoşgörü içermesi","İnsanın akıl ve iradesine hitap etmesi"],
+    correct:1
+  },
+  {
+    id:3, unit:"İtikad", unitClass:"badge-itikad",
+    type:"mc", text:"İmanın şartları kaç tanedir?",
+    options:["4","5","6","7"],
+    correct:2
+  },
+  {
+    id:4, unit:"İtikad", unitClass:"badge-itikad",
+    type:"open", text:"Allah'ın Zati Sıfatlarından üç tanesini yazınız ve kısaca açıklayınız.",
+    correct:"Vücut (var olma), Kıdem (öncesizlik/ezeli olma), Beka (sonrasızlık/ebedi olma), Vahdaniyet (birlik/ortaksızlık), Muhalefetün lil-havadis (yaratılmışlara benzememesi), Kıyam bi-nefsihi (varlığı kendinden olması)"
+  },
+  {
+    id:5, unit:"İtikad", unitClass:"badge-itikad",
+    type:"mc", text:"Meleklerin özellikleri hakkında hangisi doğrudur?",
+    options:["Günah işleyebilirler","Erkek ve dişi olabilirler","Nurdan yaratılmış, günah işlemez varlıklardır","İnsanlar gibi yiyip içerler"],
+    correct:2
+  },
+  {
+    id:6, unit:"İtikad", unitClass:"badge-itikad",
+    type:"mc", text:"Büyük meleklerden Cebrail'in (as) görevi nedir?",
+    options:["Can almak","Peygamberlere vahiy getirmek","Sûra üflemek","Cennet ile ateşi korumak"],
+    correct:1
+  },
+  {
+    id:7, unit:"İtikad", unitClass:"badge-itikad",
+    type:"mc", text:"Aslı korunmuş ve bozulmamış tek ilahi kitap hangisidir?",
+    options:["Tevrat","Zebur","İncil","Kur'an-ı Kerim"],
+    correct:3
+  },
+  {
+    id:8, unit:"İtikad", unitClass:"badge-itikad",
+    type:"open", text:"Peygamberlerin sıfatlarından herhangi dördünü yazıp kısaca açıklayınız.",
+    correct:"Sıdk (doğruluk), Emanet (güvenilirlik), Fetanet (akıllılık/zeka), Tebliğ (Allah'ın mesajını iletmek), İsmet (günahsızlık)"
+  },
+  {
+    id:9, unit:"İtikad", unitClass:"badge-itikad",
+    type:"mc", text:"Ahiret gününe inanmanın faydaları arasında hangisi yoktur?",
+    options:["İnsanı daha sorumlu ve bilinçli kılar","Dünya hayatında daha adil davranmayı sağlar","İnsanı daha çok dünya malı kazanmaya iter","Sabır ve şükrü artırır"],
+    correct:2
+  },
+  {
+    id:10, unit:"İtikad", unitClass:"badge-itikad",
+    type:"mc", text:"Kader ve Kaza ne anlama gelir?",
+    options:["Allah'ın her şeyi önceden bilmesi ve takdir etmesi","Tesadüf olaylar","İnsanın kendi seçimleri","Yalnızca kötü olaylar"],
+    correct:0
+  },
+  {
+    id:11, unit:"İtikad", unitClass:"badge-itikad",
+    type:"open", text:"Kitaplara imanın anlamını kendi cümlelerinizle açıklayınız.",
+    correct:"Allah'ın peygamberlerine gönderdiği kutsal kitaplara inanmak demektir. Bu kitaplar Tevrat (Hz. Musa), Zebur (Hz. Davud), İncil (Hz. İsa) ve Kur'an-ı Kerim'dir (Hz. Muhammed)."
+  },
+  {
+    id:12, unit:"İtikad", unitClass:"badge-itikad",
+    type:"mc", text:"Kur'an'da ismi geçen peygamber sayısı kaçtır?",
+    options:["15","25","30","40"],
+    correct:1
+  },
+  {
+    id:13, unit:"İtikad", unitClass:"badge-itikad",
+    type:"mc", text:"Mucize nedir?",
+    options:["Her insanın yapabileceği olağanüstü bir olay","Peygamberlerin Allah'ın izniyle gösterdiği olağanüstü haller","Bilim insanlarının keşifleri","Meleklerin yardımıyla gerçekleşen olaylar"],
+    correct:1
+  },
+
+  // === İBADET ÜNİTESİ ===
+  {
+    id:14, unit:"İbadet", unitClass:"badge-ibadet",
+    type:"mc", text:"İbadet kelimesinin anlamı nedir?",
+    options:["Sadece namaz kılmak","Allah'a karşı kulluk ve boyun eğmek","Sadece oruç tutmak","Camiye gitmek"],
+    correct:1
+  },
+  {
+    id:15, unit:"İbadet", unitClass:"badge-ibadet",
+    type:"mc", text:"Mükellefiyet için gereken şartlar arasında hangisi yer almaz?",
+    options:["Akıllı olmak","Buluğ çağına erişmek","Zengin olmak","Müslüman olmak"],
+    correct:2
+  },
+  {
+    id:16, unit:"İbadet", unitClass:"badge-ibadet",
+    type:"mc", text:"Abdestin farzları kaç tanedir?",
+    options:["3","4","5","6"],
+    correct:1
+  },
+  {
+    id:17, unit:"İbadet", unitClass:"badge-ibadet",
+    type:"open", text:"Abdesti bozan şeylerden en az dördünü yazınız.",
+    correct:"Yellenmek, idrar ve büyük abdest yapmak, kan ve irin akması, kusma, bayılma veya uyuma, sarhoş olmak"
+  },
+  {
+    id:18, unit:"İbadet", unitClass:"badge-ibadet",
+    type:"mc", text:"Gusül abdestini gerektiren durumlar arasında hangisi yoktur?",
+    options:["Cünüp olmak","Hayız (adet)","Nifas (lohusalık)","Küçük abdest bozma"],
+    correct:3
+  },
+  {
+    id:19, unit:"İbadet", unitClass:"badge-ibadet",
+    type:"mc", text:"Teyemmüm ne zaman yapılır?",
+    options:["Her zaman istenildiğinde","Su bulunamadığında veya kullanılamadığında","Yalnızca seferde","Soğuk havada"],
+    correct:1
+  },
+  {
+    id:20, unit:"İbadet", unitClass:"badge-ibadet",
+    type:"mc", text:"Namazın farzları kaç tanedir?",
+    options:["6","7","10","12"],
+    correct:3
+  },
+  {
+    id:21, unit:"İbadet", unitClass:"badge-ibadet",
+    type:"open", text:"Namazın dışındaki farzlarından (şartlarından) en az beşini yazınız.",
+    correct:"Hadesten taharet (abdestli olmak), Necasetten taharet (temiz elbise/yer), Setr-i avret (avret yerini örtmek), İstikbal-i kıble (kıbleye dönmek), Vakit (namaz vakti girmesi), Niyet, İkame (ezan ve kamet)"
+  },
+  {
+    id:22, unit:"İbadet", unitClass:"badge-ibadet",
+    type:"mc", text:"Orucun tanımı nedir?",
+    options:["Sadece su içmekten kaçınmak","Fecirden iftar vaktine kadar yemek, içmek ve cinsi ilişkiden uzak durmak","Yalnızca Ramazan'da aç kalmak","Gün boyu dua etmek"],
+    correct:1
+  },
+  {
+    id:23, unit:"İbadet", unitClass:"badge-ibadet",
+    type:"mc", text:"Orucu bozan şeylerden hangisi keffaret gerektirir?",
+    options:["Ağlamak","Diş fırçalamak","Kasıtlı olarak yiyip içmek","Uyumak"],
+    correct:2
+  },
+  {
+    id:24, unit:"İbadet", unitClass:"badge-ibadet",
+    type:"open", text:"Oruç tutmayı mübah kılan özürleri açıklayınız (en az 3 örnek).",
+    correct:"Hastalık, yolculuk (seferlik), hamilelik ve emzirme, ileri yaş zayıflığı, zorla yaptırılma durumu"
+  },
+  {
+    id:25, unit:"İbadet", unitClass:"badge-ibadet",
+    type:"mc", text:"Zekatın nisap miktarı altın için kaç gramdır?",
+    options:["40 gram","60 gram","80 gram","96 gram"],
+    correct:3
+  },
+  {
+    id:26, unit:"İbadet", unitClass:"badge-ibadet",
+    type:"mc", text:"Zekat kimlere verilmez?",
+    options:["Fakirlere","Anne ve babaya","Yolda kalmış kişilere","Borçlulara"],
+    correct:1
+  },
+  {
+    id:27, unit:"İbadet", unitClass:"badge-ibadet",
+    type:"open", text:"Fıtır sadakası nedir ve ne zaman verilir?",
+    correct:"Ramazan ayının sonunda, bayram namazından önce her Müslümanın fakir kişilere verdiği sadakadır. Bir kişinin bir günlük temel gıda bedeline eşittir."
+  },
+  {
+    id:28, unit:"İbadet", unitClass:"badge-ibadet",
+    type:"mc", text:"Kurban kimlere vaciptir?",
+    options:["Yalnızca erkeklere","Hür, akıllı, buluğa ermiş, nisap miktarı mala sahip Müslümanlara","Tüm Müslümanlara","Yalnızca zenginlere"],
+    correct:1
+  },
+  {
+    id:29, unit:"İbadet", unitClass:"badge-ibadet",
+    type:"mc", text:"Hangi hayvanlar kurban edilebilir?",
+    options:["Tüm evcil hayvanlar","Yalnızca koyunlar","Koyun, keçi, sığır, manda ve deve","Tavuk ve hindi de dahil her hayvan"],
+    correct:2
+  },
+  {
+    id:30, unit:"İbadet", unitClass:"badge-ibadet",
+    type:"mc", text:"Haccın farz olmasının şartları arasında hangisi bulunmaz?",
+    options:["Müslüman olmak","Akıllı ve buluğa ermiş olmak","Yolculuğa maddi ve fiziksel güce sahip olmak","Her yıl gitmek"],
+    correct:3
+  },
+  {
+    id:31, unit:"İbadet", unitClass:"badge-ibadet",
+    type:"open", text:"Umre nedir? Hacc'dan farkı nedir?",
+    correct:"Umre, ihrama girerek Mekke'ye gidip Kabe'yi tavaf etmek ve Safa-Merve arasında sa'y yapmaktan oluşan ibadettir. Hacc'dan farkı: Umre her zaman yapılabilir, Arafat vakfesi yoktur ve farz değil sünnettir."
+  },
+  {
+    id:32, unit:"İbadet", unitClass:"badge-ibadet",
+    type:"mc", text:"Cihad kelimesinin anlamı nedir?",
+    options:["Savaşmak","Allah yolunda çaba ve gayret göstermek","Sadece fiziksel mücadele","Düşmanı yenmek"],
+    correct:1
+  },
+  {
+    id:33, unit:"İbadet", unitClass:"badge-ibadet",
+    type:"mc", text:"Mübarek aylar arasında hangisi yer almaz?",
+    options:["Ramazan","Zilhicce","Muharrem","Şubat"],
+    correct:3
+  },
+  {
+    id:34, unit:"İbadet", unitClass:"badge-ibadet",
+    type:"open", text:"Kadir Gecesi nedir ve neden önemlidir?",
+    correct:"Kadir Gecesi, Ramazan ayının son on gününde, büyük ihtimalle 27. gecesinde bulunan mübarek bir gecedir. Kur'an-ı Kerim bu gecede inmeye başlamıştır. Bin aydan daha hayırlı olduğu bildirilmiştir."
+  },
+
+  // === SİYER ÜNİTESİ ===
+  {
+    id:35, unit:"Siyer", unitClass:"badge-siyer",
+    type:"mc", text:"Hz. Muhammed (s.a.v.) hangi şehirde doğmuştur?",
+    options:["Medine","Taif","Mekke","Kudüs"],
+    correct:2
+  },
+  {
+    id:36, unit:"Siyer", unitClass:"badge-siyer",
+    type:"mc", text:"Hz. Muhammed'in (s.a.v.) babası kimdir?",
+    options:["Abdullah","Abdulmuttalib","Ebu Talib","Hamza"],
+    correct:0
+  },
+  {
+    id:37, unit:"Siyer", unitClass:"badge-siyer",
+    type:"open", text:"Peygamberimizin (s.a.v.) sütannesi kimdir ve bu dönem neden önemliydi?",
+    correct:"Halime es-Sa'diyye. Bu dönem önemlidir çünkü Peygamberimiz çöl havasında büyüdü, güçlü ve sağlıklı gelişti, aynı zamanda saf Arapça öğrendi."
+  },
+  {
+    id:38, unit:"Siyer", unitClass:"badge-siyer",
+    type:"mc", text:"Hz. Muhammed (s.a.v.) ilk evliliğini kiminle yapmıştır?",
+    options:["Hz. Aişe","Hz. Hatice","Hz. Zeynep","Hz. Hafsa"],
+    correct:1
+  },
+  {
+    id:39, unit:"Siyer", unitClass:"badge-siyer",
+    type:"mc", text:"Peygamberimiz (s.a.v.) ilk vahyi kaç yaşında almıştır?",
+    options:["30","35","40","45"],
+    correct:2
+  },
+  {
+    id:40, unit:"Siyer", unitClass:"badge-siyer",
+    type:"mc", text:"Müslümanların Habeşistan'a hicret etmelerinin sebebi nedir?",
+    options:["Ticaret yapmak","Kureyşlilerin baskı ve işkencelerinden kaçmak","İklimi beğenmedikleri için","Halife buyruğuyla"],
+    correct:1
+  },
+  {
+    id:41, unit:"Siyer", unitClass:"badge-siyer",
+    type:"open", text:"Mi'rac Mucizesi nedir? Kısaca açıklayınız.",
+    correct:"Mi'rac, Peygamberimizin (s.a.v.) bir gece Mescid-i Haram'dan Mescid-i Aksa'ya (İsra), oradan da göklere yükselerek Allah'ın huzuruna çıkmasıdır. Bu yolculukta beş vakit namaz farz kılınmıştır."
+  },
+  {
+    id:42, unit:"Siyer", unitClass:"badge-siyer",
+    type:"mc", text:"Birinci Akabe Biatı'nda kaç kişi biat etmiştir?",
+    options:["6","12","25","70"],
+    correct:1
+  },
+  {
+    id:43, unit:"Siyer", unitClass:"badge-siyer",
+    type:"mc", text:"Hicret hangi yılda gerçekleşmiştir?",
+    options:["610","615","622","630"],
+    correct:2
+  },
+  {
+    id:44, unit:"Siyer", unitClass:"badge-siyer",
+    type:"open", text:"Peygamberimizin (s.a.v.) gençliğindeki 'El-Emin' lakabını nasıl kazandığını açıklayınız.",
+    correct:"Hz. Muhammed gençliğinden itibaren dürüstlüğü, güvenilirliği ve doğruluğuyla tanınırdı. Hiç yalan söylemez, verdiği sözü tutar, emanetlere hıyanet etmezdi. Bu özellikleri nedeniyle Mekkeliler ona 'El-Emin' (güvenilir kişi) lakabını verdiler."
+  },
+  {
+    id:45, unit:"Siyer", unitClass:"badge-siyer",
+    type:"mc", text:"Kubâ Mescidi'nin önemi nedir?",
+    options:["İslam'ın ilk mescidi olması","En büyük cami olması","Hz. Ali tarafından yapılması","Medine'nin merkezinde olması"],
+    correct:0
+  }
+];
+
+// ============================================================
+// STATE
+// ============================================================
+let currentStudent = {};
+let shuffledQuestions = [];
+let currentQIndex = 0;
+let answers = {};
+
+function shuffle(arr) {
+  let a = [...arr];
+  for(let i=a.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [a[i],a[j]]=[a[j],a[i]];
+  }
+  return a;
+}
+
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0,0);
+}
+
+// ============================================================
+// EXAM START
+// ============================================================
+function startExam() {
+  const name = document.getElementById('student-name').value.trim();
+  const cls = document.getElementById('student-class').value.trim();
+  if(!name){ alert('Lütfen adınızı giriniz!'); return; }
+  currentStudent = { name, class: cls || '—', startTime: new Date().toISOString() };
+  shuffledQuestions = shuffle(ALL_QUESTIONS);
+  currentQIndex = 0;
+  answers = {};
+  document.getElementById('exam-header-name').textContent = name;
+  document.getElementById('exam-header-sub').textContent = cls ? cls + ' — İslam Dersleri Sınavı' : 'İslam Dersleri Sınavı';
+  showScreen('screen-exam');
+  renderQuestion();
+}
+
+function renderQuestion() {
+  const q = shuffledQuestions[currentQIndex];
+  const total = shuffledQuestions.length;
+  document.getElementById('q-counter').textContent = `Soru ${currentQIndex+1} / ${total}`;
+  document.getElementById('q-unit-label').textContent = q.unit + ' Ünitesi';
+  document.getElementById('progress-fill').style.width = ((currentQIndex+1)/total*100)+'%';
+
+  const badge = document.getElementById('q-unit-badge');
+  badge.textContent = q.unit + ' Ünitesi';
+  badge.className = 'q-unit ' + q.unitClass;
+
+  const typeBadge = document.getElementById('q-type-badge');
+  if(q.type==='mc'){
+    typeBadge.textContent='Çoktan Seçmeli'; typeBadge.className='q-type-badge type-mc';
+  } else {
+    typeBadge.textContent='Açık Uçlu Soru'; typeBadge.className='q-type-badge type-open';
+  }
+  document.getElementById('q-text').textContent = q.text;
+
+  const wrap = document.getElementById('options-wrap');
+  wrap.innerHTML = '';
+
+  if(q.type==='mc'){
+    const letters = ['A','B','C','D'];
+    q.options.forEach((opt,i)=>{
+      const btn = document.createElement('button');
+      btn.className = 'option' + (answers[q.id]===i?' selected':'');
+      btn.innerHTML = `<span class="option-letter">${letters[i]}</span><span>${opt}</span>`;
+      btn.onclick = () => {
+        answers[q.id] = i;
+        document.querySelectorAll('.option').forEach(o=>o.classList.remove('selected'));
+        btn.classList.add('selected');
+        btn.querySelector('.option-letter').style.background='var(--green)';
+        btn.querySelector('.option-letter').style.color='white';
+      };
+      wrap.appendChild(btn);
+    });
+  } else {
+    const ta = document.createElement('textarea');
+    ta.className = 'open-textarea';
+    ta.placeholder = 'Cevabınızı buraya yazınız...';
+    ta.value = answers[q.id] || '';
+    ta.oninput = () => { answers[q.id] = ta.value; };
+    wrap.appendChild(ta);
+  }
+
+  document.getElementById('btn-prev').style.display = currentQIndex>0?'inline-flex':'none';
+  document.getElementById('btn-next').textContent = currentQIndex===total-1?'Sınavı Tamamla ✓':'İleri →';
+  document.getElementById('btn-next').className = currentQIndex===total-1?'btn btn-gold':'btn btn-primary';
+}
+
+function nextQuestion() {
+  const q = shuffledQuestions[currentQIndex];
+  if(q.type==='mc' && answers[q.id]===undefined){
+    if(!confirm('Bu soruyu boş bırakmak istiyor musunuz?')) return;
+  }
+  if(currentQIndex===shuffledQuestions.length-1){
+    submitExam();
+  } else {
+    currentQIndex++;
+    renderQuestion();
+  }
+}
+
+function prevQuestion() {
+  if(currentQIndex>0){ currentQIndex--; renderQuestion(); }
+}
+
+// ============================================================
+// SUBMIT + AI GRADING
+// ============================================================
+async function submitExam() {
+  if(!confirm('Sınavı tamamlamak istediğinizden emin misiniz?')) return;
+  showScreen('screen-waiting');
+
+  const result = {
+    student: currentStudent,
+    endTime: new Date().toISOString(),
+    answers: [],
+    totalScore: 0,
+    maxScore: 0,
+    status: 'grading'
+  };
+
+  for(const q of shuffledQuestions){
+    const given = answers[q.id];
+    let entry = { qid: q.id, unit: q.unit, text: q.text, type: q.type, given: given, correct: q.correct, score: 0, maxScore: 2, aiFeedback: '' };
+    if(q.type==='mc'){
+      entry.score = (given===q.correct) ? 2 : 0;
+      entry.aiFeedback = given===q.correct ? 'Doğru cevap' : 'Yanlış cevap';
+    }
+    result.answers.push(entry);
+    result.maxScore += 2;
+  }
+
+  // AI check open questions
+  const openQuestions = result.answers.filter(a=>a.type==='open');
+  for(const entry of openQuestions){
+    const given = entry.given || '';
+    try {
+      const aiResult = await gradeOpenQuestion(entry.text, given, entry.correct);
+      entry.score = aiResult.score;
+      entry.aiFeedback = aiResult.feedback;
+    } catch(e) {
+      entry.score = 0;
+      entry.aiFeedback = 'Değerlendirme yapılamadı.';
+    }
+    result.totalScore += entry.score;
+  }
+  for(const entry of result.answers.filter(a=>a.type==='mc')){
+    result.totalScore += entry.score;
+  }
+  result.status = 'done';
+  result.percentage = Math.round(result.totalScore/result.maxScore*100);
+  saveResult(result);
+}
+
+async function gradeOpenQuestion(question, studentAnswer, modelAnswer) {
+  if(!studentAnswer || studentAnswer.trim().length<3){
+    return { score:0, feedback:'Cevap verilmedi veya çok kısa.' };
+  }
+  const prompt = `Sen bir İslam dersleri öğretmenisin. Aşağıdaki soruyu ve öğrencinin cevabını değerlendir.
+
+Soru: ${question}
+Model cevap: ${modelAnswer}
+Öğrenci cevabı: ${studentAnswer}
+
+Puanlama:
+- 2 puan: Cevap doğru ve yeterli
+- 1 puan: Cevap kısmen doğru veya eksik
+- 0 puan: Cevap yanlış veya boş
+
+Yalnızca şu JSON formatında cevap ver (başka hiçbir şey yazma):
+{"score": <0,1 veya 2>, "feedback": "<Kısa Türkçe geri bildirim, max 15 kelime>"}`;
+
+  const resp = await fetch("https://api.anthropic.com/v1/messages", {
+    method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({
+      model:"claude-sonnet-4-20250514",
+      max_tokens:150,
+      messages:[{role:"user",content:prompt}]
+    })
+  });
+  const data = await resp.json();
+  const text = data.content[0].text.trim();
+  const clean = text.replace(/```json|```/g,'').trim();
+  const parsed = JSON.parse(clean);
+  return { score: Math.min(2, Math.max(0, parseInt(parsed.score)||0)), feedback: parsed.feedback||'' };
+}
+
+// ============================================================
+// STORAGE
+// ============================================================
+function saveResult(result) {
+  const all = getResults();
+  all.push(result);
+  localStorage.setItem('exam_results', JSON.stringify(all));
+}
+
+function getResults() {
+  try { return JSON.parse(localStorage.getItem('exam_results'))||[]; }
+  catch(e){ return []; }
+}
+
+function clearResults(){
+  if(confirm('Tüm sonuçları silmek istediğinizden emin misiniz?')){
+    localStorage.removeItem('exam_results');
+    loadTeacherDashboard();
+  }
+}
+
+// ============================================================
+// TEACHER LOGIN
+// ============================================================
+function teacherLogin(){
+  const pin = document.getElementById('teacher-pin').value;
+  if(pin===TEACHER_PIN){ loadTeacherDashboard(); showScreen('screen-teacher'); }
+  else{ alert('Hatalı şifre! Şifre: imam2024'); }
+}
+
+function loadTeacherDashboard(){
+  const results = getResults();
+  document.getElementById('stat-total').textContent = results.length;
+  if(results.length){
+    const avg = Math.round(results.reduce((s,r)=>s+r.percentage,0)/results.length);
+    document.getElementById('stat-avg').textContent = avg+'%';
+    document.getElementById('stat-pass').textContent = results.filter(r=>r.percentage>=60).length;
+  } else {
+    document.getElementById('stat-avg').textContent='—';
+    document.getElementById('stat-pass').textContent='0';
+  }
+  const list = document.getElementById('student-list');
+  if(!results.length){
+    list.innerHTML='<div class="empty-state"><p>📭</p><span>Henüz sonuç yok.</span></div>';
+    return;
+  }
+  list.innerHTML = results.map((r,i)=>{
+    const pct = r.percentage||0;
+    const cls = pct>=75?'score-high':pct>=50?'score-mid':'score-low';
+    const d = new Date(r.endTime);
+    const dateStr = d.toLocaleDateString('tr-TR')+' '+d.toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'});
+    return `<div class="student-row">
+      <div>
+        <div class="student-name">${r.student.name}</div>
+        <div class="student-meta">${r.student.class} — ${dateStr}</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:.75rem">
+        <span class="score-badge ${cls}">${pct}%</span>
+        <button class="btn btn-secondary btn-sm" onclick="showDetail(${i})">Detay</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function showTab(tab){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  event.target.classList.add('active');
+  document.getElementById('tab-results').style.display=tab==='results'?'block':'none';
+  document.getElementById('tab-detail').style.display=tab==='detail'?'block':'none';
+}
+
+function showDetail(idx){
+  const results = getResults();
+  const r = results[idx];
+  document.getElementById('tab-detail').style.display='block';
+  document.getElementById('tab-results').style.display='none';
+  document.querySelectorAll('.tab').forEach((t,i)=>t.classList.toggle('active',i===1));
+
+  const d = new Date(r.endTime);
+  let html = `<div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem;margin-bottom:1rem">
+      <div><strong>${r.student.name}</strong> — ${r.student.class}</div>
+      <span class="score-badge ${r.percentage>=75?'score-high':r.percentage>=50?'score-mid':'score-low'}" style="font-size:16px">${r.percentage}% (${r.totalScore}/${r.maxScore})</span>
+    </div>
+    <div style="font-size:12px;color:var(--text-muted);margin-bottom:1rem">${d.toLocaleDateString('tr-TR')} ${d.toLocaleTimeString('tr-TR')}</div>`;
+
+  r.answers.forEach((a,i)=>{
+    const cls = a.score===a.maxScore?'answer-correct':a.score>0?'answer-partial':'answer-wrong';
+    const icon = a.score===a.maxScore?'✅':a.score>0?'⚠️':'❌';
+    const givenText = a.type==='mc'
+      ? (a.given!==undefined ? ['A','B','C','D'][a.given] : 'Boş')
+      : (a.given||'Boş');
+    html += `<div class="answer-row ${cls}">
+      <div class="answer-q">${icon} S${i+1}. ${a.text}</div>
+      <div class="answer-given">Cevap: ${givenText}</div>
+      <div class="answer-correct-val">Puan: ${a.score}/${a.maxScore}</div>
+      ${a.aiFeedback?`<div class="ai-feedback">🤖 ${a.aiFeedback}</div>`:''}
+    </div>`;
+  });
+  html += '</div>';
+  document.getElementById('detail-wrap').innerHTML = html;
+  window.scrollTo(0,0);
+}
+</script>
+</body>
+</html>
